@@ -2,7 +2,6 @@
 session_start();
 include 'connection.php';
 
-// ADD NEW ENTRY
 if (isset($_POST['add'])) {
     $title = $_POST['title'];
     $content = $_POST['content'];
@@ -15,7 +14,6 @@ if (isset($_POST['add'])) {
     exit();
 }
 
-// DELETE ENTRY
 if (isset($_GET['delete'])) {
     $id = $_GET['delete'];
     
@@ -27,7 +25,6 @@ if (isset($_GET['delete'])) {
     exit();
 }
 
-// UPDATE ENTRY
 if (isset($_POST['update'])) {
     $id = $_POST['id'];
     $title = $_POST['title'];
@@ -41,7 +38,6 @@ if (isset($_POST['update'])) {
     exit();
 }
 
-// GET ENTRY FOR EDITING
 $edit_mode = false;
 $edit_entry = null;
 
@@ -54,7 +50,6 @@ if (isset($_GET['edit'])) {
     $edit_entry = mysqli_fetch_assoc($result);
 }
 
-// GET ALL ENTRIES
 $sql = "SELECT * FROM journal ORDER BY entry_date DESC";
 $result = mysqli_query($conn, $sql);
 ?>
@@ -71,20 +66,17 @@ $result = mysqli_query($conn, $sql);
 
 <div class="main-container">
     
-    <!-- Header -->
     <div class="header">
         <h1>📔 My Journal</h1>
         <p>Keep track of your thoughts and ideas</p>
     </div>
 
-    <!-- Success Message -->
     <?php if (isset($_SESSION['message'])): ?>
         <div class="alert alert-success">
             <?php echo $_SESSION['message']; unset($_SESSION['message']); ?>
         </div>
     <?php endif; ?>
 
-    <!-- Add/Edit Form -->
     <div class="card">
         <h3>
             <?php if ($edit_mode): ?>
@@ -122,7 +114,6 @@ $result = mysqli_query($conn, $sql);
         </form>
     </div>
 
-    <!-- Display Entries -->
     <div class="card">
         <h3>All Entries</h3>
         
@@ -159,7 +150,7 @@ $result = mysqli_query($conn, $sql);
         } else {
         ?>
             <div class="alert alert-info">
-                No entries yet. Start writing your first entry!
+                No entries yet. Start writing your first entry now!
             </div>
         <?php
         }
